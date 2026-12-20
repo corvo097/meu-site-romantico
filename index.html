@@ -31,6 +31,7 @@
                 <a href="https://www.instagram.com/nataliaportoq/profilecard/?igsh=Z3kyZmpzeWJnczIw" target="_blank">Perfil dela</a>
                 <button id="openGallery" class="btn-gallery">Nossa Galeria</button>
                 <button id="openCapsule" class="btn-capsule">📖 O Livro da Nossa Vida</button>
+                <button id="openGame" class="btn-game" type="button">🎮 Nossa jornada</button>
             </section>
 
             <section class="counter">
@@ -344,6 +345,69 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+    </div>
+
+    <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle" aria-hidden="true">
+        <div class="game-shell">
+            <header class="game-header">
+                <div>
+                    <p class="game-kicker">Uma pequena viagem pelo nosso tempo</p>
+                    <h2 id="gameTitle">Do WhatsApp até o seu lado</h2>
+                </div>
+                <button id="closeGame" class="game-close" type="button" aria-label="Fechar e voltar ao site">&times;</button>
+            </header>
+
+            <div class="game-status" aria-live="polite">
+                <p id="gameObjective">Inicie a aventura e encontre nossas lembranças no caminho.</p>
+                <p id="gameTogetherTime" class="game-together-time"></p>
+            </div>
+
+            <div class="game-viewport" id="gameViewport">
+                <canvas id="loveGame" width="960" height="540" tabindex="0" aria-label="Jogo 2D da viagem entre Espírito Santo e Rio Grande do Sul"></canvas>
+
+                <div class="game-start-screen" id="gameStartScreen">
+                    <div class="game-start-card">
+                        <span class="game-start-heart" aria-hidden="true">♥</span>
+                        <h3>Espírito Santo <span>até</span> Rio Grande do Sul</h3>
+                        <p>Ande pela estrada, encontre cinco lembranças e volte para o nosso encontro.</p>
+                        <button id="startGame" class="game-primary" type="button">Começar a viagem</button>
+                    </div>
+                </div>
+
+                <div class="game-pause-screen" id="gamePauseScreen" hidden>
+                    <div class="game-pause-card">
+                        <h3>Viagem pausada</h3>
+                        <button id="resumeGame" class="game-primary" type="button">Continuar</button>
+                    </div>
+                </div>
+
+                <div class="game-ending" id="gameEnding" hidden>
+                    <div class="game-ending-card">
+                        <span class="ending-heart" aria-hidden="true">♥</span>
+                        <p class="ending-kicker">A viagem chegou a você</p>
+                        <h3>Quando estiver longe, você ainda é meu lugar favorito.</h3>
+                        <p id="endingTogetherTime"></p>
+                        <p>O que já vivemos é precioso. O que ainda queremos viver continua nos esperando, um dia de cada vez.</p>
+                        <div class="game-ending-actions">
+                            <button id="restartGame" class="game-primary" type="button">Jogar novamente</button>
+                            <button id="exitGame" class="game-secondary" type="button">Voltar ao site</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-controls-row">
+                <div class="game-touch-controls" aria-label="Controles do jogo">
+                    <button id="gameLeft" class="game-touch-button" type="button" aria-label="Mover para a esquerda">←</button>
+                    <button id="gameRight" class="game-touch-button" type="button" aria-label="Mover para a direita">→</button>
+                </div>
+                <div class="game-options">
+                    <button id="pauseGame" class="game-option" type="button">Ⅱ Pausar</button>
+                    <button id="toggleMotion" class="game-option" type="button" aria-pressed="false">✦ Reduzir movimento</button>
+                    <button id="toggleGameSound" class="game-option" type="button" aria-pressed="false">♪ Silenciar música</button>
+                </div>
             </div>
         </div>
     </div>
