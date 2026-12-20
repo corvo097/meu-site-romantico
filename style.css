@@ -623,6 +623,7 @@ table th, table td {
 
 .game-start-screen,
 .game-pause-screen,
+.game-chapter-screen,
 .game-ending {
     position: absolute;
     inset: 0;
@@ -634,14 +635,24 @@ table th, table td {
     background: linear-gradient(rgba(13, 10, 29, 0.62), rgba(13, 10, 29, 0.88));
 }
 
+.game-ending {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
 .game-start-screen[hidden],
 .game-pause-screen[hidden],
+.game-chapter-screen[hidden],
 .game-ending[hidden] {
     display: none;
 }
 
 .game-start-card,
 .game-pause-card,
+.game-chapter-card,
 .game-ending-card {
     width: min(560px, 92%);
     padding: clamp(18px, 4vw, 34px);
@@ -665,9 +676,53 @@ table th, table td {
 }
 
 .game-start-card p,
+.game-chapter-card p,
 .game-ending-card p {
     color: #ddd4dc;
     line-height: 1.55;
+}
+
+.game-story-label {
+    margin: 0 0 6px !important;
+    color: #ff9cc9 !important;
+    font-size: 0.75rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+.game-instructions {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    text-align: left;
+    font-size: 0.82rem;
+}
+
+.game-chapter-card h3 {
+    margin: 6px 0 10px;
+    color: #fff;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.7rem, 5vw, 2.7rem);
+}
+
+.game-chapter-card p:not(.game-story-label) {
+    font-size: 0.95rem;
+}
+
+.game-ending-quote {
+    margin: 12px 0 4px;
+    padding: 10px 12px;
+    border-left: 3px solid #ff79b7;
+    color: #fff;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+    line-height: 1.4;
+}
+
+.game-quote-source {
+    margin-top: 0 !important;
+    color: #c7b9c4 !important;
+    font-size: 0.72rem;
 }
 
 .game-start-heart,
@@ -691,6 +746,15 @@ table th, table td {
     font-family: 'Poppins', sans-serif;
     font-weight: 700;
     cursor: pointer;
+}
+
+.game-primary:focus-visible,
+.game-secondary:focus-visible,
+.game-close:focus-visible,
+.game-option:focus-visible,
+.game-touch-button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
 }
 
 .game-primary {
@@ -731,7 +795,8 @@ table th, table td {
     justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 14px;
+    width: min(560px, 92%);
+    margin-top: 0;
 }
 
 .game-controls-row {
@@ -768,6 +833,12 @@ table th, table td {
     transform: translateY(1px);
 }
 
+.game-jump-button {
+    width: 68px;
+    background: rgba(255, 121, 183, 0.3);
+    font-weight: 700;
+}
+
 .game-option {
     min-height: 40px;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -782,6 +853,11 @@ table th, table td {
 .game-option[aria-pressed="true"] {
     border-color: #ff79b7;
     color: #ffb4d5;
+}
+
+.game-is-ended .game-touch-controls,
+.game-is-ended #pauseGame {
+    display: none;
 }
 
 .game-modal.game-reduced-motion *,
@@ -836,14 +912,17 @@ table th, table td {
 
     .game-controls-row {
         padding: 7px 12px 10px;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
     .game-touch-controls {
-        flex: 0 0 auto;
+        flex: 1 1 100%;
+        justify-content: center;
     }
 
     .game-options {
-        justify-content: flex-end;
+        justify-content: center;
         flex-wrap: wrap;
     }
 
@@ -853,8 +932,14 @@ table th, table td {
     }
 
     .game-start-card,
+    .game-chapter-card,
     .game-ending-card {
         padding: 8px 10px;
+    }
+
+    .game-start-card {
+        width: 96%;
+        padding: 5px 8px;
     }
 
     .game-start-heart,
@@ -863,23 +948,69 @@ table th, table td {
     }
 
     .game-start-card h3 {
+        margin: 0;
+        font-size: 1.12rem;
+    }
+
+    .game-start-card p,
+    .game-chapter-card p,
+    .game-ending-card p {
+        margin: 3px 0;
+        font-size: 0.62rem;
+        line-height: 1.2;
+    }
+
+    .game-instructions {
+        margin: 2px 0 !important;
+        padding: 3px 5px;
+        font-size: 0.54rem !important;
+        line-height: 1.1 !important;
+    }
+
+    .game-ending-quote {
+        margin: 4px 0 2px;
+        padding: 4px 7px;
+        font-size: 0.82rem;
+    }
+
+    .game-story-label {
+        font-size: 0.62rem !important;
+    }
+
+    .game-chapter-card h3 {
         margin: 2px 0;
         font-size: 1.28rem;
     }
 
-    .game-start-card p,
-    .game-ending-card p {
-        margin: 3px 0;
-        font-size: 0.68rem;
-        line-height: 1.35;
-    }
-
     .game-ending-card h3 {
         margin: 4px 0;
+        font-size: 1.3rem;
+    }
+
+    .game-ending {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 5px;
+        overflow: hidden;
+        padding: 6px;
+    }
+
+    .game-ending-card {
+        width: 100%;
+        max-height: calc(100% - 52px);
+        min-height: 0;
+        flex: 1 1 auto;
+        margin: 0 auto;
+        overflow-y: auto;
+        box-sizing: border-box;
+        -webkit-overflow-scrolling: touch;
     }
 
     .game-ending-actions {
-        margin-top: 6px;
+        width: 100%;
+        flex: 0 0 auto;
+        gap: 6px;
     }
 }
 

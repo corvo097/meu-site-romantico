@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
     <script src="script.js" defer></script>
+    <script src="game.js" defer></script>
 </head>
 
 <body>
@@ -360,19 +361,30 @@
             </header>
 
             <div class="game-status" aria-live="polite">
-                <p id="gameObjective">Inicie a aventura e encontre nossas lembranças no caminho.</p>
+                <p id="gameObjective">Atravesse as fases, salte os intervalos e encontre as lembranças.</p>
                 <p id="gameTogetherTime" class="game-together-time"></p>
             </div>
 
             <div class="game-viewport" id="gameViewport">
-                <canvas id="loveGame" width="960" height="540" tabindex="0" aria-label="Jogo 2D da viagem entre Espírito Santo e Rio Grande do Sul"></canvas>
+                <canvas id="loveGame" width="960" height="540" tabindex="0" aria-label="Jogo de plataforma romântico com lembranças da história de João e Natália"></canvas>
 
                 <div class="game-start-screen" id="gameStartScreen">
                     <div class="game-start-card">
                         <span class="game-start-heart" aria-hidden="true">♥</span>
-                        <h3>Espírito Santo <span>até</span> Rio Grande do Sul</h3>
-                        <p>Ande pela estrada, encontre cinco lembranças e volte para o nosso encontro.</p>
+                        <p class="game-story-label">Uma aventura pela história de vocês</p>
+                        <h3>Uma lembrança de cada vez</h3>
+                        <p>Corra e salte pela estrada entre Espírito Santo e Rio Grande do Sul. Recolha as lembranças para abrir o caminho até o reencontro.</p>
+                        <p class="game-instructions"><strong>Computador:</strong> ← → ou A/D para andar; Espaço, ↑ ou W para saltar.<br><strong>Celular:</strong> use os botões na tela.</p>
                         <button id="startGame" class="game-primary" type="button">Começar a viagem</button>
+                    </div>
+                </div>
+
+                <div class="game-chapter-screen" id="gameChapterScreen" hidden aria-live="polite">
+                    <div class="game-chapter-card">
+                        <p class="game-story-label" id="chapterNumber"></p>
+                        <h3 id="chapterTitle"></h3>
+                        <p id="chapterText"></p>
+                        <button id="continueChapter" class="game-primary" type="button">Seguir caminho</button>
                     </div>
                 </div>
 
@@ -386,14 +398,16 @@
                 <div class="game-ending" id="gameEnding" hidden>
                     <div class="game-ending-card">
                         <span class="ending-heart" aria-hidden="true">♥</span>
-                        <p class="ending-kicker">A viagem chegou a você</p>
-                        <h3>Quando estiver longe, você ainda é meu lugar favorito.</h3>
+                        <p class="ending-kicker">O primeiro encontro</p>
+                        <h3>Duas semanas que pareceram meses.</h3>
+                        <blockquote class="game-ending-quote">“Foi um dos melhores momentos da minha vida, ver você pessoalmente, passar aquelas 2 semanas que pareceram meses no seu ladinho.”</blockquote>
+                        <p class="game-quote-source">Uma lembrança registrada no Livro da Nossa Vida</p>
                         <p id="endingTogetherTime"></p>
-                        <p>O que já vivemos é precioso. O que ainda queremos viver continua nos esperando, um dia de cada vez.</p>
-                        <div class="game-ending-actions">
-                            <button id="restartGame" class="game-primary" type="button">Jogar novamente</button>
-                            <button id="exitGame" class="game-secondary" type="button">Voltar ao site</button>
-                        </div>
+                        <p>O tempo de vocês continua contando. E, como está escrito nas promessas do livro: continuar juntos e escolher um ao outro todos os dias.</p>
+                    </div>
+                    <div class="game-ending-actions">
+                        <button id="restartGame" class="game-primary" type="button">Jogar novamente</button>
+                        <button id="exitGame" class="game-secondary" type="button">Voltar ao site</button>
                     </div>
                 </div>
             </div>
@@ -402,6 +416,7 @@
                 <div class="game-touch-controls" aria-label="Controles do jogo">
                     <button id="gameLeft" class="game-touch-button" type="button" aria-label="Mover para a esquerda">←</button>
                     <button id="gameRight" class="game-touch-button" type="button" aria-label="Mover para a direita">→</button>
+                    <button id="gameJump" class="game-touch-button game-jump-button" type="button" aria-label="Saltar">↑</button>
                 </div>
                 <div class="game-options">
                     <button id="pauseGame" class="game-option" type="button">Ⅱ Pausar</button>
